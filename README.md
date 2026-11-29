@@ -31,3 +31,24 @@ project/
 └── templates/
 └── *.html
 ```
+
+
+## Comprovativo de candidatura
+
+Após uma pré-inscrição válida, o candidato é encaminhado para uma página de
+confirmação com a referência da candidatura e um botão para baixar o PDF.
+O comprovativo inclui os dados da candidatura, a data de submissão (UTC) e a
+confirmação de receção dos documentos. Não confirma a aprovação da matrícula.
+
+O download pode ser repetido durante 24 horas no navegador que submeteu o
+formulário, enquanto a sessão estiver disponível. Não exige login prévio.
+Não são necessárias alterações à base de dados. Os PDFs são gerados em memória.
+As fontes Noto Sans estão incluídas em `app/static/fonts`, com a licença OFL.
+Em produção, configure uma `SECRET_KEY` privada e persistente em
+`instance/config.py` para proteger as sessões Flask.
+
+Para executar os testes com uma base de dados temporária:
+
+```powershell
+python -B -m unittest discover -s tests -v
+```
