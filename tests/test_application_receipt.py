@@ -58,8 +58,8 @@ class ApplicationReceiptTests(unittest.TestCase):
         self.assertIn('LICEU DE CABINDA', text)
         self.assertIn('class="receipt-download"', text)
         self.assertIn('download="comprovativo_Liceu_de_Cabinda_', text)
-        self.assertIn('Pendente de aprovação', text)
-        self.assertIn('A matrícula depende da aprovação da escola.', text)
+        self.assertIn('Em análise', text)
+        self.assertIn('A matrícula só fica confirmada após validação pela escola.', text)
         for _ in range(2):
             pdf = self.client.get(location + '/comprovativo.pdf')
             self.assertEqual(pdf.status_code, 200)

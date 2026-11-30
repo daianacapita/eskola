@@ -132,7 +132,7 @@ class StudentAcademicProfileTests(unittest.TestCase):
         self.assertEqual(response.status_code,200)
         self.assertEqual(context['academic_records'],[])
         text = response.get_data(as_text=True)
-        self.assertIn('Aprovar inscrição e matricular em turma',text)
+        self.assertIn('Validar candidatura e matricular em turma',text)
         self.assertIn('ainda não tem uma matrícula associada',text)
         self.assertIn('CFB',text)
 

@@ -38,7 +38,7 @@ project/
 Após uma pré-inscrição válida, o candidato é encaminhado para uma página de
 confirmação com a referência da candidatura e um botão para baixar o PDF.
 O comprovativo inclui os dados da candidatura, a data de submissão (UTC) e a
-confirmação de receção dos documentos. Não confirma a aprovação da matrícula.
+confirmação de receção dos documentos. Não confirma a matrícula.
 
 O download pode ser repetido durante 24 horas no navegador que submeteu o
 formulário, enquanto a sessão estiver disponível. Não exige login prévio.

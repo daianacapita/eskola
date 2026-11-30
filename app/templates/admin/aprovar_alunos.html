@@ -1,10 +1,10 @@
 <!doctype html>
 {% extends "base.html" %}
 
-{% block title %}Aprovar Alunos{% endblock %}
+{% block title %}Validar candidaturas{% endblock %}
 
 {% block header %}
-  <h1>Pré-Inscrições Pendentes de Aprovação</h1>
+  <h1>Candidaturas em análise</h1>
 {% endblock %}
 
 {% block content %}
@@ -50,7 +50,7 @@
             <option value="{{ turma['id'] }}">{{ turma['designacao'] }} ({{ turma['curso_nome'] }})</option>
           {% endfor %}
         </select>
-        <input type="submit" value="Aprovar e Matricular" style="padding: 5px 15px; cursor: pointer;">
+        <input type="submit" value="Confirmar matrícula" style="padding: 5px 15px; cursor: pointer;">
       </form>
       {% else %}
       <p style="color: #d9534f;"><strong>⚠️ Nenhuma turma disponível</strong> para o curso e ano preferidos deste aluno.</p>
@@ -59,6 +59,6 @@
   {% endfor %}
   
   {% if not preinscricoes %}
-    <p style="text-align: center; color: #666;">Nenhuma pré-inscrição pendente de aprovação.</p>
+    <p style="text-align: center; color: #666;">Nenhuma candidatura em análise.</p>
   {% endif %}
 {% endblock %}

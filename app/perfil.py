@@ -6,10 +6,10 @@ from app.db import get_db
 bp = Blueprint('perfil', __name__, url_prefix='/perfil')
 
 STATUS_LABELS = {
-    'pendente': 'Aguardando aprovacao',
-    'aprovado': 'Aprovado',
-    'rejeitado': 'Rejeitado',
-    'ativo': 'Aprovado'
+    'pendente': 'Em análise',
+    'aprovado': 'Inscrição aceite',
+    'rejeitado': 'Inscrição não aceite',
+    'ativo': 'Registo ativo'
 }
 
 STATUS_STYLES = {

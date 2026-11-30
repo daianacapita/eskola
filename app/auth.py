@@ -345,7 +345,7 @@ def login():
         elif not check_password_hash(user['password'], password):
             error = 'Senha incorreta.'
         elif user['status'] == 'pendente':
-            error = 'Conta pendente de aprovação pelo administrador.'
+            error = 'Conta pendente de validação pelo administrador.'
 
         if error is None:
             session.clear()

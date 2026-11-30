@@ -61,7 +61,7 @@
                 <i class="fa fa-cogs"></i> Diretório <i class="fa fa-chevron-down"></i>
               </a>
               <ul class="liceu-nav-submenu">
-                <li><a href="{{ url_for('admin.aprovar_alunos') }}"><i class="fa fa-user-check"></i> Aprovar Matrículas</a></li>
+                <li><a href="{{ url_for('admin.aprovar_alunos') }}"><i class="fa fa-user-check"></i> Validar candidaturas</a></li>
                 <li><a href="{{ url_for('admin.cursos') }}"><i class="fa fa-book"></i> Cursos</a></li>
                 <li><a href="{{ url_for('admin.disciplinas') }}"><i class="fa fa-book-open"></i> Disciplinas</a></li>
                 <li><a href="{{ url_for('admin.turmas') }}"><i class="fa fa-users"></i> Turmas</a></li>
@@ -111,7 +111,7 @@
           {% if g.user %}
             {% if g.user['papel'] == 'admin' %}
               <li><a href="{{ url_for('admin.turmas') }}"><i class="fa fa-users"></i> Turmas</a></li>
-              <li><a href="{{ url_for('admin.aprovar_alunos') }}"><i class="fa fa-user-check"></i> Aprovar Alunos</a></li>
+              <li><a href="{{ url_for('admin.aprovar_alunos') }}"><i class="fa fa-user-check"></i> Gerir candidaturas</a></li>
               <li><a href="{{ url_for('admin.anuncios') }}"><i class="fa fa-bullhorn"></i> Gerir Avisos</a></li>
               <li><a href="{{ url_for('auth.register') }}"><i class="fa fa-user-plus"></i> Novo Usuário</a></li>
             {% elif g.user['papel'] == 'professor' %}

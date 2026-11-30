@@ -12,7 +12,7 @@
     <dt>Candidato</dt><dd>{{ application.nome }}</dd>
     <dt>Curso pretendido</dt><dd>{{ details.course }}</dd>
     <dt>Classe pretendida</dt><dd>{{ application.ano_preferido or 'Não indicada' }}{% if application.ano_preferido %}ª Classe{% endif %}</dd>
-    <dt>Estado no momento da submissão</dt><dd>Pendente de aprovação</dd>
+    <dt>Estado no momento da submissão</dt><dd>Em análise</dd>
   </dl>
   <p>{{ notice }}</p>
   <p><a class="receipt-download" href="{{ url_for('auth.application_receipt_pdf', token=token) }}" download="comprovativo_Liceu_de_Cabinda_{{ details.reference }}.pdf">Baixar comprovativo de inscrição (PDF)</a></p>

@@ -13,7 +13,7 @@ from .db import get_db
 RECEIPT_LIFETIME = 24 * 60 * 60
 APPLICATION_NOTICE = (
     "Este comprovativo confirma a submissão da candidatura. "
-    "A matrícula depende da aprovação da escola."
+    "A matrícula só fica confirmada após validação pela escola."
 )
 
 
@@ -100,7 +100,7 @@ def build_receipt_pdf(application):
     field('Nome do candidato', application['nome'])
     field('Curso pretendido', details['course'])
     field('Classe pretendida', f"{application['ano_preferido']}ª Classe" if application['ano_preferido'] else 'Não indicada')
-    field('Estado no momento da submissão', 'Pendente de aprovação')
+    field('Estado no momento da submissão', 'Em análise')
     pdf.set_font('NotoSans', 'B', 10)
     pdf.multi_cell(0, 6, 'Documentos recebidos', new_x='LMARGIN', new_y='NEXT')
     pdf.set_font('NotoSans', size=10)
