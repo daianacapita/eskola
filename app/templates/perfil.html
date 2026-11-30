@@ -2,7 +2,7 @@
 {% extends 'base.html' %}
 
 {% block header %}
-  <h1>{% block title %}Dados Pessoais{% endblock %}</h1>
+  <h1>{% block title %}Perfil do aluno{% endblock %}</h1>
 {% endblock %}
 
 {% block content %}
@@ -28,9 +28,11 @@
     {% elif preinscricao %}
       <div class="perfil-aviso">
         <i class="fa fa-info-circle"></i>
-        <strong>Inscrição pendente de aprovação.</strong> Os dados abaixo são o que foi informado na pré-inscrição.
+        <strong>Dados da candidatura.</strong> Os dados abaixo são o que foi informado na pré-inscrição.
       </div>
     {% endif %}
+
+    {% include 'perfil_academico.html' %}
 
     <div class="perfil-grid">
       <div class="perfil-card">
@@ -62,10 +64,10 @@
       </div>
 
       <div class="perfil-card">
-        <h3>Curso e classe</h3>
+        <h3>Preferências da candidatura</h3>
         <div class="perfil-list">
           <div><span>Curso pretendido</span><strong>{{ curso['nome'] if curso else '-' }}</strong></div>
-          <div><span>Classe pretendida</span><strong>{{ perfil['ano_preferido'] or '-' }}ª Classe</strong></div>
+          <div><span>Classe pretendida</span><strong>{% if perfil['ano_preferido'] %}{{ perfil['ano_preferido'] }}ª Classe{% else %}Não indicada{% endif %}</strong></div>
         </div>
       </div>
 
@@ -91,13 +93,13 @@
       </div>
 
       <div class="perfil-card">
-        <h3>Status da inscrição</h3>
+        <h3>{% if aluno %}Estado do registo{% else %}Estado da candidatura{% endif %}</h3>
         <p class="perfil-status-msg">{{ status_label }}</p>
         {% if preinscricao and preinscricao['data_preinscricao'] %}
           <p class="perfil-nota"><i class="fa fa-calendar"></i> Inscrição em: {{ preinscricao['data_preinscricao'] }}</p>
         {% endif %}
         {% if preinscricao and preinscricao['data_aprovacao'] and preinscricao['status'] == 'aprovado' %}
-          <p class="perfil-nota"><i class="fa fa-check-circle"></i> Aprovado em: {{ preinscricao['data_aprovacao'] }}</p>
+          <p class="perfil-nota"><i class="fa fa-check-circle"></i> Inscrição aceite em: {{ preinscricao['data_aprovacao'] }}</p>
         {% endif %}
       </div>
     </div>
@@ -107,7 +109,7 @@
         <h3><i class="fa fa-cogs"></i> Ações do Administrador</h3>
         {% if turmas %}
           <div class="perfil-admin-form">
-            <h4>Aprovar inscrição e matricular em turma</h4>
+            <h4>Validar candidatura e matricular em turma</h4>
             <form method="post" action="{{ url_for('admin.aprovar_aluno', preinscricao_id=preinscricao['id']) }}">
               <div class="form-group">
                 <label for="turma_id">Selecionar turma:</label>
@@ -118,7 +120,7 @@
                   {% endfor %}
                 </select>
               </div>
-              <button type="submit" class="btn btn-primary">Aprovar e matricular</button>
+              <button type="submit" class="btn btn-primary">Confirmar matrícula</button>
             </form>
           </div>
         {% else %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Candidatura recebida{% endblock %}
+{% block header %}<h1>Candidatura recebida</h1>{% endblock %}
+{% block content %}
+<section class="form-preinscricao" aria-labelledby="confirmation-title">
+  <p class="receipt-institution">LICEU DE CABINDA</p>
+  <h2 id="confirmation-title">Pré-inscrição enviada com sucesso</h2>
+  <p>Guarde o comprovativo e indique a referência ao contactar a secretaria.</p>
+  <dl>
+    <dt>Referência da candidatura</dt><dd><strong>{{ details.reference }}</strong></dd>
+    <dt>Data de submissão</dt><dd>{{ details.submitted_at }}</dd>
+    <dt>Candidato</dt><dd>{{ application.nome }}</dd>
+    <dt>Curso pretendido</dt><dd>{{ details.course }}</dd>
+    <dt>Classe pretendida</dt><dd>{{ application.ano_preferido or 'Não indicada' }}{% if application.ano_preferido %}ª Classe{% endif %}</dd>
+    <dt>Estado no momento da submissão</dt><dd>Em análise</dd>
+  </dl>
+  <p>{{ notice }}</p>
+  <p><a class="receipt-download" href="{{ url_for('auth.application_receipt_pdf', token=token) }}" download="comprovativo_Liceu_de_Cabinda_{{ details.reference }}.pdf">Baixar comprovativo de inscrição (PDF)</a></p>
+  <p>Pode repetir o download nesta página durante 24 horas, neste navegador. Descarregue o PDF antes de sair ou terminar a sessão.</p>
+  <p><a href="{{ url_for('index') }}">Voltar ao início</a></p>
+</section>
+{% endblock %}

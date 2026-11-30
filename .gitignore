@@ -81,3 +81,4 @@ local_settings.py
 *.pdf
 
 .venv-broken-*/
+app/__pycache__/__init__.cpython-314.pyc

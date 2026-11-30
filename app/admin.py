@@ -1213,10 +1213,10 @@ def aprovar_aluno(preinscricao_id):
         )
         
         db.commit()
-        flash(f'Aluno {preinscricao["nome"]} aprovado e matriculado com sucesso.')
+        flash(f'Matrícula de {preinscricao["nome"]} confirmada com sucesso.')
     except Exception as e:
         db.rollback()
-        flash(f'Erro ao aprovar aluno: {str(e)}')
+        flash(f'Erro ao confirmar matrícula: {str(e)}')
     
     return redirect(url_for('admin.aprovar_alunos'))
 

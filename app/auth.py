@@ -3,8 +3,13 @@ import os
 import uuid
 from pathlib import Path
 
+from .application_receipt import (
+    APPLICATION_NOTICE, authorize_receipt, build_receipt_pdf,
+    get_receipt_application, private_receipt_response, receipt_details,
+)
+
 from flask import (
-    Blueprint, flash, g, redirect, render_template, request, session, url_for, current_app, send_file)
+    Blueprint, flash, g, redirect, render_template, request, session, url_for, current_app, send_file, make_response)
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 from app.db import get_db
@@ -280,8 +285,8 @@ def pre_register():
                     (doc_anterior_path, bilhete_path, preinscricao_id)
                 )
                 db.commit()
-                flash('Pré-inscrição enviada com sucesso. Aguarde aprovação do administrador.')
-                return redirect(url_for('index'))
+                token = authorize_receipt(preinscricao_id)
+                return redirect(url_for('auth.application_confirmation', token=token), code=303)
             except Exception as e:
                 error = 'Erro ao registrar documentos. Tente novamente.'
 
@@ -298,6 +303,27 @@ def pre_register():
     db = get_db()
     cursos = db.execute('SELECT id, nome, descricao FROM Cursos ORDER BY id').fetchall()
     return render_template('auth/pre_register.html', cursos=cursos)
+
+
+@bp.route('/candidatura/<token>')
+def application_confirmation(token):
+    application = get_receipt_application(token)
+    response = make_response(render_template(
+        'auth/application_confirmation.html', application=application,
+        details=receipt_details(application), token=token, notice=APPLICATION_NOTICE,
+    ))
+    return private_receipt_response(response)
+
+
+@bp.route('/candidatura/<token>/comprovativo.pdf')
+def application_receipt_pdf(token):
+    application = get_receipt_application(token)
+    reference = receipt_details(application)['reference']
+    response = send_file(
+        build_receipt_pdf(application), mimetype='application/pdf',
+        as_attachment=True, download_name=f'comprovativo_Liceu_de_Cabinda_{reference}.pdf',
+    )
+    return private_receipt_response(response)
 
 
 # Rota para fazer login
@@ -319,7 +345,7 @@ def login():
         elif not check_password_hash(user['password'], password):
             error = 'Senha incorreta.'
         elif user['status'] == 'pendente':
-            error = 'Conta pendente de aprovação pelo administrador.'
+            error = 'Conta pendente de validação pelo administrador.'
 
         if error is None:
             session.clear()

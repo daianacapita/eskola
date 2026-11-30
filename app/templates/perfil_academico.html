@@ -1,0 +1,70 @@
+<section class="perfil-academico" aria-labelledby="academic-title">
+  <h3 id="academic-title">Matrículas e percurso escolar</h3>
+  {% if academic_records %}
+    {% for record in academic_records %}
+    <article class="perfil-matricula" aria-labelledby="enrollment-{{ record.matricula_id }}">
+      <div class="perfil-matricula-header">
+        <h4 id="enrollment-{{ record.matricula_id }}">{{ record.ano_letivo }} · {{ record.classe }}ª Classe · Turma {{ record.designacao or 'Sem designação' }}</h4>
+        <span class="perfil-enrollment-status{% if record.status == 'ativa' %} is-active{% endif %}">Matrícula {{ enrollment_labels.get(record.status, record.status) }}</span>
+      </div>
+      <dl class="perfil-academic-summary">
+        <div><dt>Curso</dt><dd>
+          {% if is_admin %}<a href="{{ url_for('admin.curso_detalhes', id=record.curso_id) }}">{{ record.curso_nome }}</a>
+          {% elif record.status == 'ativa' %}<a href="{{ url_for('student.student_area', _anchor='turma-' ~ record.turma_id) }}">{{ record.curso_nome }}</a>
+          {% else %}{{ record.curso_nome }}{% endif %}
+          {% if record.curso_descricao %}<small>{{ record.curso_descricao }}</small>{% endif %}
+        </dd></div>
+        <div><dt>Turma</dt><dd>
+          {% if is_admin %}<a href="{{ url_for('admin.turma_detalhes', id=record.turma_id) }}">{{ record.designacao or 'Sem designação' }}</a>
+          {% elif record.status == 'ativa' %}<a href="{{ url_for('student.student_area', _anchor='turma-' ~ record.turma_id) }}">{{ record.designacao or 'Sem designação' }}</a>
+          {% else %}{{ record.designacao or 'Sem designação' }}{% endif %}
+        </dd></div>
+        <div><dt>Classe</dt><dd>{{ record.classe }}ª Classe</dd></div>
+        <div><dt>Ano letivo</dt><dd>{{ record.ano_letivo }}</dd></div>
+        <div><dt>Período</dt><dd>{{ period_labels.get(record.periodo, record.periodo) }}</dd></div>
+        <div><dt>Sala</dt><dd>{{ record.sala_aula or 'Não indicada' }}</dd></div>
+      </dl>
+      <h5>Disciplinas e notas</h5>
+      {% if record.disciplinas %}
+      <div class="perfil-grade-scroll" role="region" aria-label="Notas da turma {{ record.designacao }} de {{ record.ano_letivo }}" tabindex="0">
+        <table class="perfil-grade-table">
+          <caption class="search-sr-only">Notas de {{ perfil.nome }} por disciplina, na escala de 0 a 20.</caption>
+          <thead><tr>
+            <th scope="col">Disciplina</th>
+            {% for trimester in (1, 2, 3) %}
+            <th scope="col">
+              {% if is_admin and record.status == 'ativa' %}<a href="{{ url_for('admin.notas_turma', id=record.turma_id, trimestre=trimester, _anchor='aluno-' ~ aluno.id) }}">{{ trimester }}º trimestre</a>
+              {% else %}{{ trimester }}º trimestre{% endif %}
+            </th>
+            {% endfor %}
+            <th scope="col">Média das notas lançadas</th>
+          </tr></thead>
+          <tbody>
+          {% for subject in record.disciplinas %}
+          <tr>
+            <th scope="row">{% if is_admin %}<a href="{{ url_for('admin.disciplina_detalhes', id=subject.id) }}">{{ subject.nome }}</a>{% else %}{{ subject.nome }}{% endif %}</th>
+            {% for trimester in (1, 2, 3) %}<td>{{ subject.notas[trimester] if trimester in subject.notas else '—' }}</td>{% endfor %}
+            <td>{{ subject.media if subject.media is not none else '—' }}</td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="perfil-nota">Escala de 0 a 20. “—” indica nota ainda não lançada. A média considera apenas as notas lançadas e não representa uma classificação final.</p>
+      {% else %}<p class="perfil-vazio">Esta turma ainda não tem disciplinas associadas.</p>{% endif %}
+      <div class="perfil-academic-links">
+        {% if is_admin %}
+        <a href="{{ url_for('admin.turma_detalhes', id=record.turma_id) }}">Ver turma</a>
+        {% if record.status == 'ativa' %}<a href="{{ url_for('admin.notas_turma', id=record.turma_id, _anchor='aluno-' ~ aluno.id) }}">Abrir pauta da turma</a>{% endif %}
+        {% elif record.status == 'ativa' %}
+        <a href="{{ url_for('student.student_area', _anchor='turma-' ~ record.turma_id) }}">Ver horário e área do estudante</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  {% elif aluno %}
+    <p class="perfil-vazio">Este aluno ainda não tem matrícula numa turma. O curso e a classe pretendidos estão indicados nas preferências da candidatura.</p>
+  {% else %}
+    <p class="perfil-vazio">A candidatura ainda não tem uma matrícula associada. O curso e a classe pretendidos constam abaixo.</p>
+  {% endif %}
+</section>

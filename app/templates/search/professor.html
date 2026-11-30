@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Professor: {{ professor.nome }}{% endblock %}
+{% block header %}<h1>{{ professor.nome }}</h1>{% endblock %}
+{% block content %}
+<section class="search-detail">
+  <h2>Dados do professor</h2>
+  <dl>
+    <dt>Email</dt><dd>{{ professor.email }}</dd>
+    <dt>Telefone</dt><dd>{{ professor.telefone or 'Não indicado' }}</dd>
+    <dt>Departamento</dt><dd>{{ professor.departamento or 'Não indicado' }}</dd>
+    <dt>Especialidade</dt><dd>{{ professor.especialidade or 'Não indicada' }}</dd>
+  </dl>
+  <a href="{{ url_for('search.index', q=professor.nome, tipo='professores') }}">Voltar à pesquisa de professores</a>
+</section>
+{% endblock %}

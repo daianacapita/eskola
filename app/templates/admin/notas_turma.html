@@ -41,7 +41,7 @@
       </thead>
       <tbody>
         {% for m in matriculas %}
-          <tr>
+          <tr id="aluno-{{ m['aluno_id'] }}">
             <td>{{ m['nome'] }}</td>
             {% for disc in turma_disciplinas %}
               {% set key = (m['matricula_id'], disc['turma_disciplina_id']) %}
