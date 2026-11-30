@@ -20,6 +20,15 @@
           <p>Sistema de Gestão Escolar</p>
         </div>
       </div>
+      {% if g.user %}
+      <form class="global-search" action="{{ url_for('search.index') }}" method="get" role="search" aria-label="Pesquisa na escola">
+        <label class="search-sr-only" for="global-search-input">Pesquisar na escola</label>
+        <input id="global-search-input" type="search" name="q" minlength="2" maxlength="100"
+               value="{{ request.args.get('q', '') if request.endpoint == 'search.index' else '' }}"
+               placeholder="{{ 'Alunos, professores, cursos...' if g.user['papel'] == 'admin' else 'Pesquisar na escola...' }}" required>
+        <button type="submit" aria-label="Pesquisar"><i class="fa fa-search" aria-hidden="true"></i><span>Pesquisar</span></button>
+      </form>
+      {% endif %}
       <div class="liceu-header-actions">
         {% if g.user %}
           <div class="liceu-user-info">

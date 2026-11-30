@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ announcement.titulo }}{% endblock %}
+{% block header %}<h1>{{ announcement.titulo }}</h1>{% endblock %}
+{% block content %}
+<article class="search-detail">
+  <p class="search-intro">Publicado em {{ announcement.data_publicacao }}</p>
+  <div class="search-announcement">{{ announcement.conteudo }}</div>
+  <a href="{{ url_for('index') }}">Ver todos os avisos</a>
+</article>
+{% endblock %}

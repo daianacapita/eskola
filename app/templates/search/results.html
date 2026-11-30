@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Pesquisa{% endblock %}
+{% block header %}<h1>Pesquisar na escola</h1>{% endblock %}
+{% block content %}
+<p class="search-intro">Encontre informações e abra os registos disponíveis para o seu perfil.</p>
+<form class="search-filters" action="{{ url_for('search.index') }}" method="get" role="search" aria-label="Filtrar pesquisa">
+  <div class="search-query-field">
+    <label for="search-query">O que procura?</label>
+    <input id="search-query" type="search" name="q" value="{{ query }}" minlength="2" maxlength="100" placeholder="Digite um nome ou palavra-chave" required>
+  </div>
+  <div>
+    <label for="search-category">Categoria</label>
+    <select id="search-category" name="tipo">
+      <option value="todos"{% if category == 'todos' %} selected{% endif %}>Todas as categorias</option>
+      {% for key, label in categories.items() %}
+      <option value="{{ key }}"{% if category == key %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="search-submit">Pesquisar</button>
+</form>
+{% if error %}
+<p class="search-message" role="alert">{{ error }}</p>
+{% elif not query %}
+<p class="search-message">Digite pelo menos 2 caracteres para começar. Pode usar parte de um nome, com ou sem acentos.</p>
+{% elif not groups %}
+<div class="search-message" role="status">
+  <h2>Nenhum resultado encontrado</h2>
+  <p>Não encontramos resultados para “{{ query }}” nesta categoria. Tente outro nome ou uma palavra mais curta.</p>
+</div>
+{% else %}
+<p class="search-summary" role="status">{{ result_count }} resultado{{ 's' if result_count != 1 else '' }} exibido{{ 's' if result_count != 1 else '' }} para “{{ query }}”.</p>
+{% for group in groups %}
+<section class="search-group" aria-labelledby="search-group-{{ group.key }}">
+  <h2 id="search-group-{{ group.key }}">{{ group.label }} <span class="search-count">{{ group.results | length }}{% if group.limited %}+{% endif %}</span></h2>
+  <ul class="search-results">
+    {% for result in group.results %}
+    <li><a href="{{ result.url }}"><strong>{{ result.title }}</strong>{% if result.description %}<span>{{ result.description }}</span>{% endif %}<span class="search-open">Abrir <span aria-hidden="true">→</span></span></a></li>
+    {% endfor %}
+  </ul>
+  {% if group.limited %}<p class="search-limit">Mostrando os primeiros 20 resultados. Acrescente mais palavras para refinar a pesquisa.</p>{% endif %}
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

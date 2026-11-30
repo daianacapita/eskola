@@ -4,7 +4,7 @@
 
 {% if turmas_info %}
   {% for turma_info in turmas_info %}
-    <div class="bloco-turma">
+    <div class="bloco-turma" id="turma-{{ turma_info.turma.id }}">
       <h3>{{ turma_info.turma.curso_nome }} - Turma {{ turma_info.turma.designacao }} ({{ turma_info.turma.ano_letivo }})</h3>
       <p><b>Classe:</b> {{ turma_info.turma.ano }} | <b>Turma:</b> {{ turma_info.turma.designacao }} | <b>Período:</b> {{ turma_info.turma.periodo|capitalize }}</p>
       <h4>Disciplinas:</h4>

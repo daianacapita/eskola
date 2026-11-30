@@ -321,7 +321,7 @@ def application_receipt_pdf(token):
     reference = receipt_details(application)['reference']
     response = send_file(
         build_receipt_pdf(application), mimetype='application/pdf',
-        as_attachment=True, download_name=f'comprovativo_{reference}.pdf',
+        as_attachment=True, download_name=f'comprovativo_Liceu_de_Cabinda_{reference}.pdf',
     )
     return private_receipt_response(response)
 

@@ -55,6 +55,9 @@ class ApplicationReceiptTests(unittest.TestCase):
         text = confirmation.get_data(as_text=True)
         self.assertIn('João da Conceição Živković', text)
         self.assertIn('PRE-', text)
+        self.assertIn('LICEU DE CABINDA', text)
+        self.assertIn('class="receipt-download"', text)
+        self.assertIn('download="comprovativo_Liceu_de_Cabinda_', text)
         self.assertIn('Pendente de aprovação', text)
         self.assertIn('A matrícula depende da aprovação da escola.', text)
         for _ in range(2):
@@ -63,6 +66,7 @@ class ApplicationReceiptTests(unittest.TestCase):
             self.assertEqual(pdf.mimetype, 'application/pdf')
             self.assertTrue(pdf.data.startswith(b'%PDF-'))
             self.assertIn('attachment;', pdf.headers['Content-Disposition'])
+            self.assertIn('comprovativo_Liceu_de_Cabinda_PRE-', pdf.headers['Content-Disposition'])
             self.assertIn('no-store', pdf.headers['Cache-Control'])
             self.assertNotIn(b'test-only-password', pdf.data)
         self.assertEqual(self.count(), 1)

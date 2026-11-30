@@ -32,6 +32,51 @@ def _get_preinscricao_by_aluno(db, aluno):
     ).fetchone()
 
 
+def _get_academic_records(db, aluno_id):
+    """Load actual enrolments and grades, keeping each school year separate."""
+    enrolments = db.execute(
+        """SELECT m.id AS matricula_id, m.status, m.data_matricula,
+                  t.id AS turma_id, t.designacao, t.ano AS classe, t.periodo, t.sala_aula,
+                  c.id AS curso_id, c.nome AS curso_nome, c.descricao AS curso_descricao,
+                  y.ano AS ano_letivo
+           FROM Matriculas m
+           JOIN Turmas t ON t.id = m.turma_id
+           JOIN Cursos c ON c.id = t.curso_id
+           JOIN AnoLectivo y ON y.id = t.ano_lectivo_id
+           WHERE m.aluno_id = ?
+           ORDER BY CASE WHEN m.status = 'ativa' THEN 0 ELSE 1 END,
+                    y.ano DESC, m.id DESC""", (aluno_id,)
+    ).fetchall()
+    if not enrolments:
+        return []
+    subjects = db.execute(
+        """SELECT m.id AS matricula_id, td.id AS turma_disciplina_id,
+                  d.id AS disciplina_id, d.nome AS nome
+           FROM Matriculas m
+           JOIN TurmaDisciplinas td ON td.turma_id = m.turma_id
+           JOIN Disciplinas d ON d.id = td.disciplina_id
+           WHERE m.aluno_id = ? ORDER BY d.nome, d.id""", (aluno_id,)
+    ).fetchall()
+    grade_rows = db.execute(
+        """SELECT n.matricula_id, n.turma_disciplina_id, n.trimestre, n.nota
+           FROM NotasTrimestrais n
+           JOIN Matriculas m ON m.id = n.matricula_id
+           JOIN TurmaDisciplinas td ON td.id = n.turma_disciplina_id AND td.turma_id = m.turma_id
+           WHERE m.aluno_id = ?""", (aluno_id,)
+    ).fetchall()
+    grades = {}
+    for row in grade_rows:
+        grades.setdefault((row['matricula_id'], row['turma_disciplina_id']), {})[row['trimestre']] = row['nota']
+    records = {row['matricula_id']: dict(row, disciplinas=[]) for row in enrolments}
+    for row in subjects:
+        marks = grades.get((row['matricula_id'], row['turma_disciplina_id']), {})
+        records[row['matricula_id']]['disciplinas'].append({
+            'id': row['disciplina_id'], 'nome': row['nome'], 'notas': marks,
+            'media': round(sum(marks.values()) / len(marks), 1) if marks else None,
+        })
+    return list(records.values())
+
+
 @bp.route('/', defaults={'aluno_id': None})
 @bp.route('/<int:aluno_id>')
 @login_required
@@ -114,6 +159,8 @@ def perfil(aluno_id):
             (preinscricao['curso_preferido_id'], preinscricao['ano_preferido'])
         ).fetchall()
 
+    academic_records = _get_academic_records(db, aluno['id']) if aluno else []
+
     return render_template(
         'perfil.html',
         perfil=perfil_data,
@@ -124,5 +171,11 @@ def perfil(aluno_id):
         status_style=status_style,
         data_source=data_source,
         turmas=turmas,
-        is_admin=is_admin
+        is_admin=is_admin,
+        academic_records=academic_records,
+        enrollment_labels={
+            'ativa': 'Ativa', 'suspensa': 'Suspensa',
+            'anulada': 'Anulada', 'concluida': 'Concluída',
+        },
+        period_labels={'matinal': 'Matinal', 'vespertino': 'Vespertino', 'pos_laboral': 'Pós-laboral'},
     )

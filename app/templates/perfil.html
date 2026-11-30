@@ -2,7 +2,7 @@
 {% extends 'base.html' %}
 
 {% block header %}
-  <h1>{% block title %}Dados Pessoais{% endblock %}</h1>
+  <h1>{% block title %}Perfil do aluno{% endblock %}</h1>
 {% endblock %}
 
 {% block content %}
@@ -31,6 +31,8 @@
         <strong>Inscrição pendente de aprovação.</strong> Os dados abaixo são o que foi informado na pré-inscrição.
       </div>
     {% endif %}
+
+    {% include 'perfil_academico.html' %}
 
     <div class="perfil-grid">
       <div class="perfil-card">
@@ -62,10 +64,10 @@
       </div>
 
       <div class="perfil-card">
-        <h3>Curso e classe</h3>
+        <h3>Preferências da candidatura</h3>
         <div class="perfil-list">
           <div><span>Curso pretendido</span><strong>{{ curso['nome'] if curso else '-' }}</strong></div>
-          <div><span>Classe pretendida</span><strong>{{ perfil['ano_preferido'] or '-' }}ª Classe</strong></div>
+          <div><span>Classe pretendida</span><strong>{% if perfil['ano_preferido'] %}{{ perfil['ano_preferido'] }}ª Classe{% else %}Não indicada{% endif %}</strong></div>
         </div>
       </div>
 
