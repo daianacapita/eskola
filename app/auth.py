@@ -46,7 +46,7 @@ def save_uploaded_file(file_obj, preinscricao_id, file_type):
     if not validate_file_size(file_obj):
         return None
     
-    # Criar diretório para a pré-inscrição se não existir
+    # Criar diretório para a inscrição se não existir
     base_upload_dir = os.path.join(
         current_app.root_path, '..', 'uploads', 'preinscricao', str(preinscricao_id)
     )
@@ -249,7 +249,7 @@ def pre_register():
             if existing_preinscricao is not None or existing_aluno is not None or existing_user is not None:
                 error = 'Já existe um registro com este email ou número do bilhete.'
 
-        # Salvar pré-inscrição primeiro para obter ID
+        # Salvar inscrição primeiro para obter ID
         if error is None:
             try:
                 db.execute(
@@ -265,7 +265,7 @@ def pre_register():
                 db.commit()
                 preinscricao_id = db.execute('SELECT last_insert_rowid()').fetchone()[0]
             except Exception as e:
-                error = 'Erro ao salvar pré-inscrição. Tente novamente.'
+                error = 'Erro ao salvar inscrição. Tente novamente.'
 
         # Salvar documentos
         if error is None:
@@ -290,7 +290,7 @@ def pre_register():
             except Exception as e:
                 error = 'Erro ao registrar documentos. Tente novamente.'
 
-        # Se houver erro, limpar a pré-inscrição criada
+        # Se houver erro, limpar a inscrição criada
         if error is not None and 'preinscricao_id' in locals():
             try:
                 db.execute('DELETE FROM PreInscricoes WHERE id = ?', (preinscricao_id,))
@@ -402,7 +402,7 @@ def download_documento(preinscricao_id, doc_type):
     ).fetchone()
     
     if not preinscricao:
-        flash('Pré-inscrição não encontrada.')
+        flash('inscrição não encontrada.')
         return redirect(url_for('index'))
     
     # Permissão: admin ou aluno dono

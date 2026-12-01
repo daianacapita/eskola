@@ -108,7 +108,7 @@ def perfil(aluno_id):
     if aluno_id is not None:
         aluno = db.execute('SELECT * FROM Alunos WHERE id = ?', (aluno_id,)).fetchone()
 
-    # Se encontrou aluno aprovado, buscar também a pré-inscrição (para histórico de docs)
+    # Se encontrou aluno aprovado, buscar também a inscrição (para histórico de docs)
     if aluno:
         preinscricao = _get_preinscricao_by_aluno(db, aluno)
     # Se não encontrou aluno aprovado, procurar em PreInscricoes (pendente/rejeitado)
@@ -140,7 +140,7 @@ def perfil(aluno_id):
         else:
             status_value = g.user['status'] if g.user['papel'] == 'aluno' else 'ativo'
     elif preinscricao:
-        # Pré-inscrição pendente/rejeitada
+        # inscrição pendente/rejeitada
         data_source = 'preinscricao'
         status_value = preinscricao['status']
 

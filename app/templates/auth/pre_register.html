@@ -2,13 +2,13 @@
 {% extends 'base.html' %}
 
 {% block header %}
-  <h1>{% block title %}Pré-Inscrição de Aluno{% endblock %}</h1>
+  <h1>{% block title %}Inscrição de Aluno{% endblock %}</h1>
 {% endblock %}
 
 {% block content %}
   <form method="post" enctype="multipart/form-data" class="form-preinscricao">
     <div class="form-info-topo">
-      <strong>Pré-inscrição em etapas:</strong> Preencha seus dados abaixo. Os campos estão agrupados para facilitar o preenchimento e a validação.
+      <strong>inscrição em etapas:</strong> Preencha seus dados abaixo. Os campos estão agrupados para facilitar o preenchimento e a validação.
     </div>
     <fieldset class="grupo-form">
       <legend>1. Dados Pessoais</legend>
@@ -79,6 +79,6 @@
       <input type="password" name="password" id="password" required>
     </fieldset>
     <p>Após enviar a candidatura, poderá baixar o comprovativo de inscrição em PDF. A matrícula só fica confirmada após validação pela escola.</p>
-    <input type="submit" value="Enviar Pré-Inscrição">
+    <input type="submit" value="Enviar Inscrição">
   </form>
 {% endblock %}

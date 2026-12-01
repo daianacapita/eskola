@@ -18,7 +18,7 @@
     {% if aluno and preinscricao %}
       <div class="perfil-aviso">
         <i class="fa fa-info-circle"></i>
-        <strong>Dados cadastrais atuais.</strong> Para visualizar os documentos originais da pré-inscrição, veja a seção "Documentos da Inscrição" abaixo.
+        <strong>Dados cadastrais atuais.</strong> Para visualizar os documentos originais da inscrição, veja a seção "Documentos da Inscrição" abaixo.
       </div>
     {% elif aluno %}
       <div class="perfil-aviso">
@@ -28,7 +28,7 @@
     {% elif preinscricao %}
       <div class="perfil-aviso">
         <i class="fa fa-info-circle"></i>
-        <strong>Dados da candidatura.</strong> Os dados abaixo são o que foi informado na pré-inscrição.
+        <strong>Dados da candidatura.</strong> Os dados abaixo são o que foi informado na inscrição.
       </div>
     {% endif %}
 
@@ -74,7 +74,7 @@
       <div class="perfil-card">
         <h3>{% if aluno %}Documentos da Inscrição{% else %}Documentos{% endif %}</h3>
         {% if preinscricao and (preinscricao['documento_anterior_path'] or preinscricao['bilhete_path']) %}
-          <p class="perfil-docs-descricao">{% if aluno %}Documentos enviados durante a pré-inscrição:{% endif %}</p>
+          <p class="perfil-docs-descricao">{% if aluno %}Documentos enviados durante a inscrição:{% endif %}</p>
           <div class="perfil-docs">
             {% if preinscricao['documento_anterior_path'] %}
               <a class="perfil-doc" href="{{ url_for('auth.download_documento', preinscricao_id=preinscricao['id'], doc_type='documento_anterior') }}" target="_blank">

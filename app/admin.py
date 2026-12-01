@@ -1137,7 +1137,7 @@ def aprovar_alunos():
         ORDER BY data_preinscricao DESC
     ''').fetchall()
     
-    # For each pré-inscrição, get matching turmas
+    # For each inscrição, get matching turmas
     preinscricoes_com_turmas = []
     for preinscricao in preinscricoes_pendentes:
         turmas = db.execute('''
@@ -1177,10 +1177,10 @@ def aprovar_aluno(preinscricao_id):
     ).fetchone()
     
     if not preinscricao:
-        flash('Pré-inscrição não encontrada.')
+        flash('inscrição não encontrada.')
         return redirect(url_for('admin.aprovar_alunos'))
     
-    # Criar aluno a partir da pré-inscrição
+    # Criar aluno a partir da inscrição
     try:
         db.execute('''
             INSERT INTO Alunos (nome, data_nascimento, email, telefone, endereco, numero_bilhete, 
@@ -1206,7 +1206,7 @@ def aprovar_aluno(preinscricao_id):
             (aluno_id, turma_id)
         )
         
-        # Marcar pré-inscrição como aprovada
+        # Marcar inscrição como aprovada
         db.execute(
             'UPDATE PreInscricoes SET status = ?, data_aprovacao = CURRENT_TIMESTAMP, admin_id = ? WHERE id = ?',
             ('aprovado', g.user['id'], preinscricao_id)
@@ -1233,11 +1233,11 @@ def rejeitar_preinscricao(preinscricao_id):
     ).fetchone()
 
     if not preinscricao:
-        flash('Pré-inscrição não encontrada.')
+        flash('inscrição não encontrada.')
         return redirect(url_for('admin.aprovar_alunos'))
 
     if preinscricao['status'] != 'pendente':
-        flash('Esta pré-inscrição não está pendente.')
+        flash('Esta inscrição não está pendente.')
         return redirect(url_for('admin.aprovar_alunos'))
 
     db.execute(
@@ -1245,7 +1245,7 @@ def rejeitar_preinscricao(preinscricao_id):
         ('rejeitado', g.user['id'], preinscricao_id)
     )
     db.commit()
-    flash(f'Pré-inscrição de {preinscricao["nome"]} rejeitada.')
+    flash(f'inscrição de {preinscricao["nome"]} rejeitada.')
     return redirect(url_for('admin.aprovar_alunos'))
 
 @bp.route('/anuncios')

@@ -115,7 +115,7 @@ CREATE TABLE PreInscricoes (
   data_preinscricao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   data_aprovacao TIMESTAMP,
   admin_id INTEGER REFERENCES Usuarios(id) ON DELETE SET NULL,
-  -- Acesso para login tempora during pré-inscrição
+  -- Acesso para login tempora during inscrição
   username TEXT UNIQUE NOT NULL,
   password TEXT NOT NULL
 );
